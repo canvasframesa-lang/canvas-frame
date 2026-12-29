@@ -5,7 +5,7 @@
       }
 
       .st1 {
-        fill: #f7b32c; stroke: #f7b32c; stroke-width: 1.2px;
+        fill: #f7b32c;
       }
 
       .st2 {
