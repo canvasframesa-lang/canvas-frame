@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حساباتنا | كانفس فريم</title>
 <meta name="description" content="حسابات كانفس فريم في منصات التواصل الاجتماعي.">
-<meta name="theme-color" content="#0d0d0f">
+<meta name="theme-color" content="#fbf5e9">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="حساباتنا | كانفس فريم">
@@ -25,19 +25,19 @@
 @font-face { font-family: 'DG Tebian'; src: url('fonts/DGTebian-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 
 :root {
-  --black: #0d0d0f; --surface: #1f1f22; --ivory: #f7f9f9;
-  --gold: #f7b32c; --gold-deep: #c9a23c; --gold-shade: #6f5519; --gold-soft: #c2ad7d;
+  --wall: #fbf5e9; --surface: #fffdf9; --ink: #3b2b18;
+  --gold: #f7b32c; --gold-deep: #dba02c; --gold-shade: #b98a2a; --gold-ink: #8a6310;
   --reveal: 6px; /* gap between frame and canvas, as in our floating frames */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { color-scheme: dark; background: var(--black); -webkit-text-size-adjust: 100%; }
+html { color-scheme: light; background: var(--wall); -webkit-text-size-adjust: 100%; }
 body {
   min-height: 100svh;
   display: grid;
   place-items: center;
   padding: max(32px, env(safe-area-inset-top)) 22px max(32px, env(safe-area-inset-bottom));
-  color: var(--ivory);
+  color: var(--ink);
   font-family: 'DG Tebian', 'Segoe UI', Tahoma, sans-serif;
   font-weight: 400;
 }
@@ -48,7 +48,7 @@ main { width: 100%; display: grid; justify-items: center; }
 .wall { list-style: none; width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 16px; }
 .wall a { display: block; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 
-/* A slim gold floating frame, a dark reveal, then the canvas. One wave
+/* A slim gold floating frame, a clear reveal, then the canvas. One wave
    painting runs across all nine; the script at the end sets each slice. */
 .canvas {
   position: relative;
@@ -57,27 +57,28 @@ main { width: 100%; display: grid; justify-items: center; }
   aspect-ratio: 1;
   border: 1.5px solid transparent;
   background:
-    linear-gradient(var(--black), var(--black)) padding-box,
+    linear-gradient(var(--wall), var(--wall)) padding-box,
     linear-gradient(145deg, var(--gold) 0%, var(--gold-deep) 30%, var(--gold-shade) 62%, var(--gold-deep) 100%) border-box;
+  box-shadow: 0 14px 26px -16px rgba(120, 84, 20, .38);
 }
 .canvas::before, .canvas::after { content: ''; position: absolute; inset: var(--reveal); }
 .canvas::before {
   background: url('social-waves.svg') var(--x, 50%) var(--y, 50%) / var(--size, cover) var(--surface);
 }
-/* Picture light: the canvas is lit from above and falls into shade. */
+/* A cream veil keeps the waves quiet behind the icon. */
 .canvas::after {
   inset: calc(var(--reveal) - 1px); /* 1px over, so Safari leaves no bright edge pixels */
-  background: linear-gradient(rgba(13, 13, 15, .55), rgba(13, 13, 15, .86));
+  background: linear-gradient(rgba(255, 253, 249, .2), rgba(255, 253, 249, .55));
   transition: opacity .4s ease-out;
 }
-.canvas svg { position: relative; z-index: 1; width: 29%; height: 29%; overflow: visible; fill: var(--ivory); transition: fill .4s ease-out; }
+.canvas svg { position: relative; z-index: 1; width: 29%; height: 29%; overflow: visible; fill: var(--ink); transition: fill .4s ease-out; }
 
 .title { display: block; margin-top: 12px; text-align: center; white-space: nowrap; font-size: clamp(15px, 4.5vw, 19px); line-height: 1.45; }
-.title small { display: block; font-size: .72em; color: var(--gold-soft); }
+.title small { display: block; font-size: .72em; color: var(--gold-ink); }
 
-.wall a:hover .canvas::after, .wall a:focus-visible .canvas::after { opacity: .8; }
-.wall a:hover svg, .wall a:focus-visible svg { fill: var(--gold); }
-.wall a:focus-visible { outline: 2px solid var(--ivory); outline-offset: 8px; }
+.wall a:hover .canvas::after, .wall a:focus-visible .canvas::after { opacity: .5; }
+.wall a:hover svg, .wall a:focus-visible svg { fill: var(--gold-ink); }
+.wall a:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
 
 @media (min-width: 700px) {
   .wall { max-width: min(860px, 112svh); gap: clamp(28px, 5svh, 48px) 40px; }
